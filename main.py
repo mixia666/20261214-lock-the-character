@@ -35,6 +35,11 @@ def validate(text):
         raise ValueError("entry must be 1 to %d characters, got %d" % (MAX_CHARS, len(text)))
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
+    # All five steps must survive trimming: dropping sound or QC to
+    # fit the cap would lose exactly what the judge weighs.
+    for step in ("1 LOCK:", "2 SHOT:", "3 CONTINUITY:", "4 SOUND:", "5 QC:"):
+        if step not in text:
+            raise ValueError("formula is missing step %r" % step)
     text.encode("utf-8")
 
 
